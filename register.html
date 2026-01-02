@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif;
+      background: #f5f6fa; 
+      margin: 0; 
+      background-size: cover;
+      background-position: center;
+    }
+    header, footer { 
+      background: #36A9C7;
+      color: white;
+      text-align: center;
+      padding: 15px;  
+    }
+    nav a { 
+      color: white; 
+      margin: 0 15px; 
+      text-decoration: none; 
+      font-weight: bold; 
+    }
+    nav a:hover { color: #0a7c99; }
+    form { 
+      background: white; 
+      padding: 20px; 
+      margin: 40px auto; 
+      width: 90%; 
+      max-width: 500px; 
+      border-radius: 8px; 
+      box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+    }
+    label { display: block; margin: 10px 0 5px; }
+    input, textarea { 
+      width: 100%; 
+      padding: 8px; 
+      margin-bottom: 15px; 
+      border: 1px solid #ccc; 
+      border-radius: 5px; 
+    }
+    button { 
+      background: #36A9C7; 
+      color: white; 
+      border: none; 
+      padding: 10px; 
+      width: 100%; 
+      border-radius: 5px; 
+      cursor: pointer; 
+    }
+    button:hover { background: #0a7c99; }
+    .gender-group { 
+      display: flex; 
+      gap: 30px; 
+      align-items: center; 
+      margin-bottom: 15px; 
+    }
+    .gender-group label { 
+      display: flex; 
+      align-items: center; 
+      gap: 5px; 
+      font-weight: normal; 
+    }
+    .error { color: red; font-size: 0.9em; margin-top: -10px; margin-bottom: 10px; }
+     form{
+    box-shadow: 10px 15px 30px grey;
+  }
+  </style>
+  <script>
+    function showAlert(event) {
+      event.preventDefault(); // prevent actual form submission
+
+      // Get values
+      const name = document.getElementById("name").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const dob = document.getElementById("dob").value;
+      const gender = document.querySelector('input[name="gender"]:checked')?.value;
+      const address = document.getElementById("address").value.trim();
+
+      // Remove existing error messages
+      document.querySelectorAll(".error").forEach(e => e.remove());
+
+      // Validation flags
+      let valid = true;
+
+      // Name validation
+      if(name.length < 3) {
+        showError("name", "Name must be at least 3 characters long.");
+        valid = false;
+      }
+      // Password validation
+      if(password.length < 6) {
+        showError("password", "Password must be at least 6 characters long.");
+        valid = false;
+      }
+      // Phone validation
+      const phonePattern = /^[0-9]{10}$/;
+      if(!phonePattern.test(phone)) {
+        showError("phone", "Phone number must be 10 digits.");
+        valid = false;
+      }
+      // Email validation
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if(!emailPattern.test(email)) {
+        showError("email", "Please enter a valid email address.");
+        valid = false;
+      }
+      // DOB validation
+      if(!dob) {
+        showError("dob", "Please select your date of birth.");
+        valid = false;
+      }
+      // Gender validation
+      if(!gender) {
+        showError("gender", "Please select your gender.");
+        valid = false;
+      }
+      // Address validation
+      if(address.length < 5) {
+        showError("address", "Address must be at least 5 characters long.");
+        valid = false;
+      }
+
+      if(!valid) return;
+
+      // Save data in localStorage to pass to next page
+      localStorage.setItem("userData", JSON.stringify({
+        name, password, phone, email, dob, gender, address
+      }));
+
+      // Redirect to success page
+      window.location.href = "success.html";
+    }
+
+    function showError(id, message) {
+      const input = document.getElementById(id);
+      const error = document.createElement("div");
+      error.className = "error";
+      error.innerText = message;
+      input.parentNode.insertBefore(error, input.nextSibling);
+    }
+    
+  </script>
+</head>
+<body>
+  <header>
+    <h1>DareDevilRiders</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="pasttoure.html">Past Tours</a>
+      <a href="futuretoure.html">Future Tours</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="about.html">About Us</a>
+    </nav>
+  </header>
+
+  <form onsubmit="showAlert(event)">
+    <h2>Register</h2>
+    
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name">
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password">
+
+    <label for="phone">Phone Number:</label>
+    <input type="tel" id="phone" name="phone">
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email">
+
+    <label for="dob">Date of Birth:</label>
+    <input type="date" id="dob" name="dob">
+
+    <label>Gender:</label>
+    <div class="gender-group" id="gender">
+      <label for="male">
+        <input type="radio" id="male" name="gender" value="Male"> Male
+      </label>
+      <label for="female">
+        <input type="radio" id="female" name="gender" value="Female"> Female
+      </label>
+    </div>
+
+    <label for="address">Address:</label>
+    <textarea id="address" name="address" rows="4"></textarea>
+
+    <button type="submit">Submit</button><br> <picture>
+      <source media="(min-width: )" srcset="">
+      <img src="" alt="">
+    </picture>
+    <button type="reset">reset</button>
+  </form>
+
+   <footer>
+    <p>© 2025 DareDevilRiders | Developed by Sanika Dabade</p>
+    <h2>Contact Us</h2>
+    <p>Email: sanika.dabade2004@gmail.com | Phone: +91 7020647026</p>
+    <p>Follow us on:
+      <a href="#" style="color:white; text-decoration:underline;">Facebook</a> |
+      <a href="#" style="color:white; text-decoration:underline;">Instagram</a>
+    </p>
+  </footer>
+</body>
+</html>

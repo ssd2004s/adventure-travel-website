@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Success</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f5f6fa; padding: 20px; }
+  .container { background: white; padding: 20px; max-width: 500px; margin: 50px auto; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+  h2 { color: #36A9C7; }
+  p { margin: 10px 0; }
+   /* Center button horizontally */
+    .center-button {
+      display: block;        /* Make button a block element */
+      margin: 50px auto;     /* Top/bottom margin 50px, auto centers horizontally */
+      padding: 10px 20px;    /* Optional: padding for better size */
+      font-size: 16px;       /* Optional: font size */
+      cursor: pointer;       /* Pointer on hover */
+      background-color:#36A9C7; 
+      border-radius: 12%;
+      box-shadow: 10px 10px 20px grey;
+    }
+</style>
+<script>
+  window.onload = function() {
+    const data = JSON.parse(localStorage.getItem("userData"));
+    if(data) {
+      document.getElementById("name").innerText = data.name;
+      document.getElementById("email").innerText = data.email;
+      document.getElementById("phone").innerText = data.phone;
+      document.getElementById("dob").innerText = data.dob;
+      document.getElementById("gender").innerText = data.gender;
+      document.getElementById("address").innerText = data.address;
+    } else {
+      document.getElementById("container").innerHTML = "<p>No data found.</p>";
+    }
+  }
+</script>
+</head>
+<body>
+  <div class="container" id="container">
+    <h2>Registration Successful!</h2>
+    <p><strong>Name:</strong> <span id="name"></span></p>
+    <p><strong>Email:</strong> <span id="email"></span></p>
+    <p><strong>Phone:</strong> <span id="phone"></span></p>
+    <p><strong>Date of Birth:</strong> <span id="dob"></span></p>
+    <p><strong>Gender:</strong> <span id="gender"></span></p>
+    <p><strong>Address:</strong> <span id="address"></span></p>
+  </div>
+  <button type="button" class="center-button" onclick="window.location.href='login.html'">Back</button>
+  <!-- <button type="button" onclick="window.location.href='login.html'"> nooo </button> -->
+</body>
+</html>

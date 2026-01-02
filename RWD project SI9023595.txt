@@ -1,0 +1,1316 @@
+RWD PROJECT
+Name : Sanika Subrav Dabade
+SI :9023595
+
+
+
+
+index Login Page:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <style>
+    /* Reset box model */
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;      /* use min-height instead of height:100vh */
+      padding: 20px;          /* gives breathing room on small screens */
+      margin: 0;
+      background-image: url(loginpagemain2.jpg);
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      
+    }
+
+    .login-box {
+      background: #fff;
+      padding: 28px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+      width: 320px;           /* fixed ideal width */
+      max-width: 100%;        /* responsive fallback */
+      text-align: center;
+    }
+
+    .login-box h2 {
+      margin: 0 0 18px 0;
+      color: #333;
+      font-size: 22px;
+    }
+
+    .form-field {
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .form-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .form-field input:focus {
+      border-color: #60a3bc;
+      box-shadow: 0 0 0 3px rgba(96,163,188,0.08);
+    }
+
+    /* Password wrapper with absolute eye button */
+    .password-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .password-wrapper input {
+      padding-right: 44px; /* space for the eye button */
+    }
+
+    .eye-icon {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 18px;
+      color: #555;
+      padding: 4px;
+    }
+    .eye-icon:focus { outline: 2px solid rgba(96,163,188,0.3); border-radius:4px; }
+
+    .login-box button.login-btn {
+      width: 100%;
+      padding: 11px;
+      background: #36A9C7;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 6px;
+    }
+    .login-box button.login-btn:hover {
+      background: #0d95b8;
+    }
+
+    .error {
+      color: #c0392b;
+      font-size: 14px;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    /* Small screen tweaks */
+    @media (max-width: 360px) {
+      .login-box { width: 100%; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box" role="main" aria-labelledby="loginTitle">
+    <h2 id="loginTitle">Login</h2>
+
+    <div class="form-field">
+      <input id="username" type="text" placeholder="Enter Username" autocomplete="username">
+    </div>
+
+    <div class="form-field password-wrapper">
+      <input id="password" type="password" placeholder="Enter Password" autocomplete="current-password">
+      <!-- use a button so it's keyboard-accessible; aria-label for screen readers -->
+      <button type="button" class="eye-icon" id="toggleEye" aria-label="Toggle password visibility">👁</button>
+    </div>
+
+    <button class="login-btn" onclick="validateLogin()">Login</button>
+    <div class="error" id="error-msg" aria-live="polite"></div>
+  </div>
+
+  <script>
+    // Toggle password visibility
+    (function(){
+      const pwd = document.getElementById('password');
+      const eye = document.getElementById('toggleEye');
+
+      eye.addEventListener('click', function(){
+        if (pwd.type === 'password') {
+          pwd.type = 'text';
+          eye.textContent = '🙈';
+          eye.setAttribute('aria-pressed', 'true');
+        } else {
+          pwd.type = 'password';
+          eye.textContent = '👁';
+          eye.setAttribute('aria-pressed', 'false');
+        }
+      });
+    })();
+
+    // Simple login validation
+    function validateLogin() {
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+      const err = document.getElementById('error-msg');
+
+      const correctUser = "sanika";
+      const correctPass = "sanika2004";
+
+      if (user === correctUser && pass === correctPass) {
+        // success -> go to home
+        window.location.href = 'home.html';
+      } else {
+        err.textContent = "Invalid Username or Password!";
+      }
+    }
+  </script>
+</body>
+</html>
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Home Page
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DareDevilRiders - Home</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Hero Section with Background Video */
+    .hero {
+      position: relative;
+      height: 100vh; /* Full screen */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero video 
+    {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Make video cover full area */
+      z-index: -1; /* Push video behind text */
+    }
+
+    .hero h2, .hero p
+     {
+      position: relative;
+      z-index: 1; /* Keep text above video */
+      
+    }
+
+    .hero::after 
+    {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: rgb(29, 80, 80);
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    a::after
+    {
+ color: #2c3e50;
+    }
+   h1 {
+  font-family: 'Poppins', Arial, Helvetica, sans-serif; /* Clean modern font */
+  font-size: 2.5rem; /* Large and clear */
+  font-weight: 700; /* Bold but not too heavy */
+  color: #2c3e50; /* Deep professional blue-gray */
+  letter-spacing: 2px; /* Adds spacing between letters */
+  text-transform: uppercase; /* All caps for a strong effect */
+  text-align: center; /* Center aligned */
+  margin: 20px 0;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.1); /* Subtle shadow for depth */
+}
+
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="#">Home</a>
+      <a href="pasttoure.html">Past Tours</a>
+      <a href="futuretoure.html">Future Tours</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="about.html">About Us</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section with Video Background -->
+  <section class="hero">
+    <video src="webvideo.mp4" autoplay muted loop playsinline></video>
+    <div class="content">
+          <h1 >DareDevilRiders</h1>
+
+      <h2>Adventure Awaits!</h2>
+      <p>Ride with passion. Explore with thrill. Join our next journey!</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+   <footer>
+    <p>© 2025 DareDevilRiders | Developed by Sanika Dabade</p>
+    <h2>Contact Us</h2>
+    <p>Email: sanika.dabade2004@gmail.com | Phone: +91 7020647026</p>
+    <p>Follow us on:
+      <a href="#" style="color:white; text-decoration:underline;">Facebook</a> |
+      <a href="#" style="color:white; text-decoration:underline;">Instagram</a>
+    </p>
+  </footer>
+</body>
+</html>
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Pasttoure page
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Past Tours | DareDevilRiders</title>
+  <style>
+    /* ===== Global Styles ===== */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f6fa;
+      color: #333;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+    }
+
+    /* ===== Header ===== */
+    header {
+      background: #36A9C7;
+      color: white;
+      text-align: center;
+      padding: 20px 15px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #0a7c99;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+      height: 300px;
+      display: flex;
+      color: white;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+
+    /* ===== Section ===== */
+    section {
+      padding: 30px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section h2 {
+      text-align: center;
+      color: #36A9C7;
+      margin-bottom: 20px;
+    }
+
+    /* ===== Table Styling ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    th {
+      background: #36A9C7;
+      color: white;
+    }
+
+    details {
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    img {
+      width: 100px;
+      border-radius: 6px;
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.1);
+    }
+
+    /* ===== Testimonials ===== */
+    .testimonials {
+      background: #e8f6f9;
+      padding: 40px 20px;
+      border-radius: 10px;
+    }
+
+    .testimonial-card {
+      background: white;
+      padding: 20px;
+      margin: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .testimonial-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-card p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    /* ===== Contact Info ===== */
+    .contact-info {
+      background: #36A9C7;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      margin-top: 30px;
+      border-radius: 8px;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: #36A9C7;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+    /* ===== Responsive ===== */
+    @media(max-width:700px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      th {
+        display: none;
+      }
+      td {
+        border: none;
+        padding: 10px;
+        text-align: left;
+      }
+      .testimonial-card {
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header>
+
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="#">Past Tours</a>
+      <a href="futuretoure.html">Future Tours</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="about.html">About Us</a>
+    </nav>
+  </header>
+
+  <!-- ===== Hero Section ===== -->
+  <div class="hero">
+    <h2></h2>
+  </div>
+
+  <!-- ===== Past Tours Table ===== -->
+  <section>
+    <h2>Our Past Tours</h2>
+    <table>
+      <tr>
+        <th>Tour Name</th>
+        <th>Tour Date</th>
+        <th>Tour Location</th>
+        <th>Tour Itinerary</th>
+        <th>Best Image</th>
+      </tr>
+      <tr>
+        <td>Mountain Madness</td>
+        <td>12 Jan 2024</td>
+        <td>Himalayas</td>
+        <td>
+          <details>
+            <summary>View Itinerary</summary>
+            <p>Day 1: Basecamp<br>Day 2: Trekking<br>Day 3: Summit Ride</p>
+          </details>
+        </td>
+        <td><img src="mountainmadness.jpeg" alt="Mountain Madness"></td>
+      </tr>
+      <tr>
+        <td>Desert Storm</td>
+        <td>5 Mar 2024</td>
+        <td>Rajasthan</td>
+        <td>
+          <details>
+            <summary>View Itinerary</summary>
+            <p>Day 1: Desert Camp<br>Day 2: Camel Safari<br>Day 3: Cultural Ride</p>
+          </details>
+        </td>
+        <td><img src="desertstrom.jpeg" alt="Desert Storm"></td>
+      </tr>
+      <tr>
+        <td>Coastal Cruise</td>
+        <td>10 May 2024</td>
+        <td>Goa</td>
+        <td>
+          <details>
+            <summary>View Itinerary</summary>
+            <p>Day 1: Beach Ride<br>Day 2: Water Sports<br>Day 3: Island Exploration</p>
+          </details>
+        </td>
+        <td style="padding-top: 30px;"><img src="curise.jpg" alt="Coastal Cruise" ></td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- ===== Testimonials Section ===== -->
+  <section class="testimonials">
+    <h2>Riders' Experiences</h2>
+    <div class="testimonial-card">
+      <img src="download.jpeg" alt="Rider 1">
+      <h3>Rahul Sharma</h3>
+      <p>"The Mountain Madness tour was breathtaking! The DareDevilRiders team made it unforgettable."</p>
+    </div>
+    <div class="testimonial-card">
+      <img src="prriyaverma.jpeg" alt="Rider 2">
+      <h3>Priya Verma</h3>
+      <p>"Desert Storm gave me a whole new perspective on adventure. Amazing planning and safety!"</p>
+    </div>
+    <div class="testimonial-card">
+      <img src="rahulkulkarni.jpeg" alt="Rider 3">
+      <h3>Rohan Kulkarni</h3>
+      <p>"The Coastal Cruise was relaxing and fun! Loved every moment of it."</p>
+    </div>
+  </section>
+
+  <!-- ===== Contact Info ===== -->
+  
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>© 2025 DareDevilRiders | Developed by Sanika Dabade</p>
+    <h2>Contact Us</h2>
+    <p>Email: sanika.dabade2004@gmail.com | Phone: +91 7020647026</p>
+    <p>Follow us on:
+      <a href="#" style="color:white; text-decoration:underline;">Facebook</a> |
+      <a href="#" style="color:white; text-decoration:underline;">Instagram</a>
+    </p>
+  </footer>
+
+</body>
+</html>
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Future Toure page : 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Future Tours - DareDevilRiders</title>
+  <style>
+    /* ===== Global Styles ===== */
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      margin: 0;
+      background: #f5f6fa;
+    }
+
+    /* ===== Header ===== */
+    header {
+      background: #36A9C7;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    }
+
+    /* ===== Navigation ===== */
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #0a7c99;
+    }
+
+    /* ===== Section ===== */
+    section {
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      color: #36A9C7;
+    }
+
+    /* ===== Tour Cards ===== */
+    .tour-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* Always 3 cards horizontally */
+      gap: 30px; /* More space between cards */
+      justify-items: center;
+      max-width: 1200px; /* Keep grid centered */
+      margin: 0 auto;
+    }
+
+    .tour-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+      width: 340px; /* Increased width */
+    }
+
+    .tour-card:hover {
+      transform: scale(1.05);
+    }
+
+    .tour-card img {
+      width: 100%;
+      height: 220px; /* Increased height */
+      object-fit: cover;
+    }
+
+    .tour-card .info {
+      padding: 15px;
+    }
+
+    .tour-card h3 {
+      margin: 0;
+      color: rgb(43,43,43);
+    }
+
+    .tour-card p {
+      margin: 5px 0;
+      color: #555;
+    }
+
+    .tour-card span {
+      display: inline-block;
+      margin-top: 10px;
+      background: #60a3bc;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    /* ===== Scrolling Image Slider ===== */
+    .slider {
+      overflow: hidden;
+      white-space: nowrap;
+      margin-top: 40px;
+      position: relative;
+      width: 100%;
+    }
+
+    .slider-track {
+      display: inline-flex;
+      animation: slide 30s linear infinite;
+    }
+
+    .slider img {
+      height: 160px;
+      width: 250px;
+      border-radius: 10px;
+      margin-right: 15px;
+      object-fit: cover;
+    }
+
+    @keyframes slide {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: #36A9C7;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    /* ===== Responsive Styles ===== */
+    @media(max-width:900px) {
+      .tour-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
+      }
+    }
+
+    @media(max-width:600px) {
+      .tour-grid {
+        grid-template-columns: 1fr; /* 1 card per row */
+      }
+
+      .tour-card img {
+        height: 180px;
+      }
+
+      .slider img {
+        height: 100px;
+        width: 180px;
+      }
+
+      nav {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      nav a {
+        margin: 8px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header>
+    <h1>DareDevilRiders</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="pasttoure.html">Past Tours</a>
+      <a href="#">Future Tours</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="about.html">About Us</a>
+    </nav>
+  </header>
+
+  <!-- ===== Section 1: Upcoming Tours ===== -->
+  <section>
+    <h2>Upcoming Tours</h2>
+    <div class="tour-grid">
+      <div class="tour-card">
+        <img src="toure1image.jpeg" alt="Goa Ride">
+        <div class="info">
+          <h3>Coastal Ride - Goa</h3>
+          <p>Date: 20 Nov 2025</p>
+          <p>Itinerary: 3 Days Beach Ride</p>
+          <span>$350</span>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <img src="snowadventuremalanal.jpg" alt="Manali Ride">
+        <div class="info">
+          <h3>Snow Adventure - Manali</h3>
+          <p>Date: 10 Dec 2025</p>
+          <p>Itinerary: 5 Days Snow Ride</p>
+          <span>$500</span>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <img src="toure3image.jpeg" alt="Rajasthan Ride">
+        <div class="info">
+          <h3>Desert Safari - Rajasthan</h3>
+          <p>Date: 5 Jan 2026</p>
+          <p>Itinerary: 4 Days Camel & Bike Ride</p>
+          <span>$420</span>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <img src="kerlaride.webp" alt="Kerala Ride">
+        <div class="info">
+          <h3>Backwater Bliss - Kerala</h3>
+          <p>Date: 18 Feb 2026</p>
+          <p>Itinerary: 4 Days Boat & Bike Adventure</p>
+          <span>$400</span>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <img src="ladakhride.webp" alt="Ladakh Ride">
+        <div class="info">
+          <h3>Mountain Expedition - Ladakh</h3>
+          <p>Date: 20 Mar 2026</p>
+          <p>Itinerary: 7 Days High Altitude Ride</p>
+          <span>$750</span>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <img src="meghalayride.jpg" alt="Meghalaya Ride">
+        <div class="info">
+          <h3>Waterfall Hunt - Meghalaya</h3>
+          <p>Date: 12 Apr 2026</p>
+          <p>Itinerary: 5 Days Adventure through Waterfalls</p>
+          <span>$480</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section 2: Scrolling Image Slider ===== -->
+  <section>
+    <h2>Best Memories to Come...</h2>
+    <div class="slider">
+      <div class="slider-track">
+        <img src="toure4image.jpeg" alt="Ride Memory 1">
+        <img src="toure5image.jpeg" alt="Ride Memory 2">
+        <img src="toure6image.jpeg" alt="Ride Memory 3">
+        <img src="toure7image.jpeg" alt="Ride Memory 4">
+        <img src="toure8image.jpeg" alt="Ride Memory 5">
+        <!-- Duplicate images for smooth scrolling -->
+        <img src="toure4image.jpeg" alt="Ride Memory 1">
+        <img src="toure5image.jpeg" alt="Ride Memory 2">
+        <img src="toure6image.jpeg" alt="Ride Memory 3">
+        <img src="toure7image.jpeg" alt="Ride Memory 4">
+        <img src="toure8image.jpeg" alt="Ride Memory 5">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>© 2025 DareDevilRiders | Developed by Sanika Dabade</p>
+    <h2>Contact Us</h2>
+    <p>Email: sanika.dabade2004@gmail.com | Phone: +91 7020647026</p>
+    <p>Follow us on:
+      <a href="#" style="color:white; text-decoration:underline;">Facebook</a> |
+      <a href="#" style="color:white; text-decoration:underline;">Instagram</a>
+    </p>
+  </footer>
+</body>
+</html>
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Register page
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif;
+      background: #f5f6fa; 
+      margin: 0; 
+      background-size: cover;
+      background-position: center;
+    }
+    header, footer { 
+      background: #36A9C7;
+      color: white;
+      text-align: center;
+      padding: 15px;  
+    }
+    nav a { 
+      color: white; 
+      margin: 0 15px; 
+      text-decoration: none; 
+      font-weight: bold; 
+    }
+    nav a:hover { color: #0a7c99; }
+    form { 
+      background: white; 
+      padding: 20px; 
+      margin: 40px auto; 
+      width: 90%; 
+      max-width: 500px; 
+      border-radius: 8px; 
+      box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+    }
+    label { display: block; margin: 10px 0 5px; }
+    input, textarea { 
+      width: 100%; 
+      padding: 8px; 
+      margin-bottom: 15px; 
+      border: 1px solid #ccc; 
+      border-radius: 5px; 
+    }
+    button { 
+      background: #36A9C7; 
+      color: white; 
+      border: none; 
+      padding: 10px; 
+      width: 100%; 
+      border-radius: 5px; 
+      cursor: pointer; 
+    }
+    button:hover { background: #0a7c99; }
+    .gender-group { 
+      display: flex; 
+      gap: 30px; 
+      align-items: center; 
+      margin-bottom: 15px; 
+    }
+    .gender-group label { 
+      display: flex; 
+      align-items: center; 
+      gap: 5px; 
+      font-weight: normal; 
+    }
+    .error { color: red; font-size: 0.9em; margin-top: -10px; margin-bottom: 10px; }
+     form{
+    box-shadow: 10px 15px 30px grey;
+  }
+  </style>
+  <script>
+    function showAlert(event) {
+      event.preventDefault(); // prevent actual form submission
+
+      // Get values
+      const name = document.getElementById("name").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const dob = document.getElementById("dob").value;
+      const gender = document.querySelector('input[name="gender"]:checked')?.value;
+      const address = document.getElementById("address").value.trim();
+
+      // Remove existing error messages
+      document.querySelectorAll(".error").forEach(e => e.remove());
+
+      // Validation flags
+      let valid = true;
+
+      // Name validation
+      if(name.length < 3) {
+        showError("name", "Name must be at least 3 characters long.");
+        valid = false;
+      }
+      // Password validation
+      if(password.length < 6) {
+        showError("password", "Password must be at least 6 characters long.");
+        valid = false;
+      }
+      // Phone validation
+      const phonePattern = /^[0-9]{10}$/;
+      if(!phonePattern.test(phone)) {
+        showError("phone", "Phone number must be 10 digits.");
+        valid = false;
+      }
+      // Email validation
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if(!emailPattern.test(email)) {
+        showError("email", "Please enter a valid email address.");
+        valid = false;
+      }
+      // DOB validation
+      if(!dob) {
+        showError("dob", "Please select your date of birth.");
+        valid = false;
+      }
+      // Gender validation
+      if(!gender) {
+        showError("gender", "Please select your gender.");
+        valid = false;
+      }
+      // Address validation
+      if(address.length < 5) {
+        showError("address", "Address must be at least 5 characters long.");
+        valid = false;
+      }
+
+      if(!valid) return;
+
+      // Save data in localStorage to pass to next page
+      localStorage.setItem("userData", JSON.stringify({
+        name, password, phone, email, dob, gender, address
+      }));
+
+      // Redirect to success page
+      window.location.href = "success.html";
+    }
+
+    function showError(id, message) {
+      const input = document.getElementById(id);
+      const error = document.createElement("div");
+      error.className = "error";
+      error.innerText = message;
+      input.parentNode.insertBefore(error, input.nextSibling);
+    }
+    
+  </script>
+</head>
+<body>
+  <header>
+    <h1>DareDevilRiders</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="pasttoure.html">Past Tours</a>
+      <a href="futuretoure.html">Future Tours</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="about.html">About Us</a>
+    </nav>
+  </header>
+
+  <form onsubmit="showAlert(event)">
+    <h2>Register</h2>
+    
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name">
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password">
+
+    <label for="phone">Phone Number:</label>
+    <input type="tel" id="phone" name="phone">
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email">
+
+    <label for="dob">Date of Birth:</label>
+    <input type="date" id="dob" name="dob">
+
+    <label>Gender:</label>
+    <div class="gender-group" id="gender">
+      <label for="male">
+        <input type="radio" id="male" name="gender" value="Male"> Male
+      </label>
+      <label for="female">
+        <input type="radio" id="female" name="gender" value="Female"> Female
+      </label>
+    </div>
+
+    <label for="address">Address:</label>
+    <textarea id="address" name="address" rows="4"></textarea>
+
+    <button type="submit">Submit</button><br> <picture>
+      <source media="(min-width: )" srcset="">
+      <img src="" alt="">
+    </picture>
+    <button type="reset">reset</button>
+  </form>
+
+   <footer>
+    <p>© 2025 DareDevilRiders | Developed by Sanika Dabade</p>
+    <h2>Contact Us</h2>
+    <p>Email: sanika.dabade2004@gmail.com | Phone: +91 7020647026</p>
+    <p>Follow us on:
+      <a href="#" style="color:white; text-decoration:underline;">Facebook</a> |
+      <a href="#" style="color:white; text-decoration:underline;">Instagram</a>
+    </p>
+  </footer>
+</body>
+</html>
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+success page:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Success</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f5f6fa; padding: 20px; }
+  .container { background: white; padding: 20px; max-width: 500px; margin: 50px auto; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+  h2 { color: #36A9C7; }
+  p { margin: 10px 0; }
+   /* Center button horizontally */
+    .center-button {
+      display: block;        /* Make button a block element */
+      margin: 50px auto;     /* Top/bottom margin 50px, auto centers horizontally */
+      padding: 10px 20px;    /* Optional: padding for better size */
+      font-size: 16px;       /* Optional: font size */
+      cursor: pointer;       /* Pointer on hover */
+      background-color:#36A9C7; 
+      border-radius: 12%;
+      box-shadow: 10px 10px 20px grey;
+    }
+</style>
+<script>
+  window.onload = function() {
+    const data = JSON.parse(localStorage.getItem("userData"));
+    if(data) {
+      document.getElementById("name").innerText = data.name;
+      document.getElementById("email").innerText = data.email;
+      document.getElementById("phone").innerText = data.phone;
+      document.getElementById("dob").innerText = data.dob;
+      document.getElementById("gender").innerText = data.gender;
+      document.getElementById("address").innerText = data.address;
+    } else {
+      document.getElementById("container").innerHTML = "<p>No data found.</p>";
+    }
+  }
+</script>
+</head>
+<body>
+  <div class="container" id="container">
+    <h2>Registration Successful!</h2>
+    <p><strong>Name:</strong> <span id="name"></span></p>
+    <p><strong>Email:</strong> <span id="email"></span></p>
+    <p><strong>Phone:</strong> <span id="phone"></span></p>
+    <p><strong>Date of Birth:</strong> <span id="dob"></span></p>
+    <p><strong>Gender:</strong> <span id="gender"></span></p>
+    <p><strong>Address:</strong> <span id="address"></span></p>
+  </div>
+  <button type="button" class="center-button" onclick="window.location.href='login.html'">Back</button>
+</body>
+</html>
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Login Page
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+  body { 
+    font-family: Arial, sans-serif; 
+    background:#f5f6fa; 
+    margin:0; 
+    background-size: cover;   
+  }
+  header, footer { 
+    background:#36A9C7;
+    color:white;
+    text-align:center;
+    padding:15px;  
+  }
+  footer{
+    margin-top: 200px;
+  }
+  nav a { 
+    color:white;
+    margin:0 15px; 
+    text-decoration:none; 
+    font-weight:bold;
+  }
+  nav a:hover { color:#0a7c99; }
+  form { 
+    background:white; 
+    padding:20px; 
+    margin:40px auto; 
+    width:90%; 
+    max-width:400px;
+    border-radius:8px; 
+    box-shadow:10px 15px 30px grey;
+  }
+  label { display:block; margin:10px 0 5px; }
+  input[type="text"], input[type="password"] { 
+    width:100%; 
+    padding:8px; 
+    margin-bottom:5px; 
+    border:1px solid #ccc; 
+    border-radius:5px; 
+  }
+  button { 
+    background: #0a7c99; 
+    color:white; 
+    border:none; 
+    padding:10px; 
+    width:100%; 
+    border-radius:5px; 
+    cursor:pointer; 
+    margin-top:10px; 
+  }
+  button:hover { background: #0a7c99ad; }
+  .error { color: red; font-size: 0.9em; margin-bottom: 10px; }
+
+  /* Terms & Conditions container */
+  .terms-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    margin-top: 10px;
+  }
+  .terms-container a {
+    color: #0a7c99;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  #termsError { margin-top: 5px; }
+
+  form p a {
+    color: #0a7c99;
+    text-decoration: none;
+  }
+  form p a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>DareDevilRiders</h1>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="pasttoure.html">Past Tours</a>
+    <a href="futuretoure.html">Future Tours</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+    <a href="about.html">About Us</a>
+  </nav>
+</header>
+
+<form id="loginForm">
+  <h2>Login</h2>
+
+  <label>Username:</label>
+  <input type="text" id="uname">
+  <div id="userError" class="error"></div>
+
+  <label>Password:</label>
+  <input type="password" id="pass">
+  <div id="passError" class="error"></div>
+
+  <div class="terms-container">
+    <input type="checkbox" id="terms">
+    <label for="terms" style="margin:0;">
+      I accept the 
+      <a href="terms.html" target="_blank">Terms & Conditions</a>
+    </label>
+  </div>
+  <div id="termsError" class="error"></div>
+
+  <button type="button" onclick="validateLogin()">Login</button>
+  <button type="reset">reset</button>
+  <p><a href="register.html">Not Registered? Sign up</a></p>
+</form>
+
+<footer>
+  <p>© 2025 DareDevilRiders | Developed by Sanika Dabade</p>
+  <h2>Contact Us</h2>
+  <p>Email: sanika.dabade2004@gmail.com | Phone: +91 7020647026</p>
+  <p>Follow us on:
+    <a href="#" style="color:white; text-decoration:underline;">Facebook</a> |
+    <a href="#" style="color:white; text-decoration:underline;">Instagram</a>
+  </p>
+</footer>
+
+<script>
+function validateLogin() {
+  const user = document.getElementById("uname").value.trim();
+  const pass = document.getElementById("pass").value.trim();
+  const terms = document.getElementById("terms").checked;
+
+  // Remove previous error messages
+  document.getElementById("userError").innerText = "";
+  document.getElementById("passError").innerText = "";
+  document.getElementById("termsError").innerText = ""; 
+
+  let valid = true;
+
+  if(user.length < 3) {
+    document.getElementById("userError").innerText = "Please enter a valid username (at least 3 chars).";
+    valid = false;
+  }
+
+  if(pass.length < 6) {
+    document.getElementById("passError").innerText = "Please enter a valid password (at least 6 chars).";
+    valid = false;
+  }
+
+  if(!terms) {
+    document.getElementById("termsError").innerText = "You must accept the terms & conditions.";
+    valid = false;
+  }
+
+  const correctUser = "admin";
+  const correctPass = "admin1234";
+
+  if(valid) {
+    if(user === correctUser && pass === correctPass) {
+      // localStorage.setItem("loginUser", user);
+  alert("Login SuccessFully!!!!!!!!!!!")
+
+    } else {
+      alert("Invalid username or password ❌");
+    }
+  }
+}
+</script>
+</body>
+</html>
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+

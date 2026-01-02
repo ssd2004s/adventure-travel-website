@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+  body { 
+    font-family: Arial, sans-serif; 
+    background:#f5f6fa; 
+    margin:0; 
+    background-size: cover;   
+  }
+  header, footer { 
+    background:#36A9C7;
+    color:white;
+    text-align:center;
+    padding:15px;  
+  }
+  footer{
+    margin-top: 200px;
+  }
+  nav a { 
+    color:white;
+    margin:0 15px; 
+    text-decoration:none; 
+    font-weight:bold;
+  }
+  nav a:hover { color:#0a7c99; }
+  form { 
+    background:white; 
+    padding:20px; 
+    margin:40px auto; 
+    width:90%; 
+    max-width:400px;
+    border-radius:8px; 
+    box-shadow:10px 15px 30px grey;
+  }
+  label { display:block; margin:10px 0 5px; }
+  input[type="text"], input[type="password"] { 
+    width:100%; 
+    padding:8px; 
+    margin-bottom:5px; 
+    border:1px solid #ccc; 
+    border-radius:5px; 
+  }
+  button { 
+    background: #0a7c99; 
+    color:white; 
+    border:none; 
+    padding:10px; 
+    width:100%; 
+    border-radius:5px; 
+    cursor:pointer; 
+    margin-top:10px; 
+  }
+  button:hover { background: #0a7c99ad; }
+  .error { color: red; font-size: 0.9em; margin-bottom: 10px; }
+
+  /* Terms & Conditions container */
+  .terms-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    margin-top: 10px;
+  }
+  .terms-container a {
+    color: #0a7c99;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  #termsError { margin-top: 5px; }
+
+  form p a {
+    color: #0a7c99;
+    text-decoration: none;
+  }
+  form p a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>DareDevilRiders</h1>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="pasttoure.html">Past Tours</a>
+    <a href="futuretoure.html">Future Tours</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+    <a href="about.html">About Us</a>
+  </nav>
+</header>
+
+<form id="loginForm">
+  <h2>Login</h2>
+
+  <label>Username:</label>
+  <input type="text" id="uname">
+  <div id="userError" class="error"></div>
+
+  <label>Password:</label>
+  <input type="password" id="pass">
+  <div id="passError" class="error"></div>
+
+  <div class="terms-container">
+    <input type="checkbox" id="terms">
+    <label for="terms" style="margin:0;">
+      I accept the 
+      <a href="terms.html" target="_blank">Terms & Conditions</a>
+    </label>
+  </div>
+  <div id="termsError" class="error"></div>
+
+  <button type="button" onclick="validateLogin()">Login</button>
+  <button type="reset">reset</button>
+  <p><a href="register.html">Not Registered? Sign up</a></p>
+</form>
+
+<footer>
+  <p>© 2025 DareDevilRiders | Developed by Sanika Dabade</p>
+  <h2>Contact Us</h2>
+  <p>Email: sanika.dabade2004@gmail.com | Phone: +91 7020647026</p>
+  <p>Follow us on:
+    <a href="#" style="color:white; text-decoration:underline;">Facebook</a> |
+    <a href="#" style="color:white; text-decoration:underline;">Instagram</a>
+  </p>
+</footer>
+
+<script>
+function validateLogin() {
+  const user = document.getElementById("uname").value.trim();
+  const pass = document.getElementById("pass").value.trim();
+  const terms = document.getElementById("terms").checked;
+
+  // Remove previous error messages
+  document.getElementById("userError").innerText = "";
+  document.getElementById("passError").innerText = "";
+  document.getElementById("termsError").innerText = "";
+
+  let valid = true;
+
+  if(user.length < 3) {
+    document.getElementById("userError").innerText = "Please enter a valid username (at least 3 chars).";
+    valid = false;
+  }
+
+  if(pass.length < 6) {
+    document.getElementById("passError").innerText = "Please enter a valid password (at least 6 chars).";
+    valid = false;
+  }
+
+  if(!terms) {
+    document.getElementById("termsError").innerText = "You must accept the terms & conditions.";
+    valid = false;
+  }
+
+  const correctUser = "admin";
+  const correctPass = "admin1234";
+
+  if(valid) {
+    if(user === correctUser && pass === correctPass) {
+      // localStorage.setItem("loginUser", user);
+  alert("Login SuccessFully!!!!!!!!!!!")
+
+    } else {
+      alert("Invalid username or password ❌");
+    }
+  }
+}
+</script>
+</body>
+</html>
